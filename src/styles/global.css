@@ -94,6 +94,9 @@ h2::before { content: ''; display: block; width: 28px; height: 4px; border-radiu
 .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .photo { margin: 0; }
 .photo img, .ph { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); }
+.photo img.fit-contain { object-fit: contain; aspect-ratio: 4/3; background: var(--cream); border: 1px solid var(--line); }
+.photo a { display: block; }
+.photo a:hover img { opacity: .92; }
 .ph { background: linear-gradient(145deg, var(--green-200), var(--green-50)); position: relative; }
 .ph::after { content: ''; position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(31,95,63,.25); }
 .ph.small { aspect-ratio: 16/9; margin-bottom: 16px; }

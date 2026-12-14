@@ -69,7 +69,9 @@ const mail = site.contactEmail ? `mailto:${site.contactEmail}` : '';
       {walks.length > 0
         ? walks.map((w) => (
             <figure class="photo">
-              {w.data.photo ? <img src={w.data.photo} alt={w.data.title} loading="lazy" /> : <div class="ph" />}
+              {w.data.photo
+                ? <a href={w.data.photo} target="_blank" rel="noopener"><img class={`fit-${w.data.fit}`} src={w.data.photo} alt={w.data.title} loading="lazy" /></a>
+                : <div class="ph" />}
               <figcaption>
                 <strong>{w.data.title}</strong>
                 <span>{[w.data.place, fmt(w.data.date)].filter(Boolean).join(' · ')}</span>

@@ -25,6 +25,8 @@ const walks = defineCollection({
     place: z.string().optional(),
     photo: z.string().optional(),
     caption: z.string().optional(),
+    // 'contain' 이면 사진을 자르지 않고 전체를 보여 줍니다(안내판·도표 등).
+    fit: z.enum(['cover', 'contain']).default('cover'),
     draft: z.boolean().default(false),
   }),
 });
