@@ -23,6 +23,7 @@ const desc = description ?? d.description;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/brand/logo-full.png', Astro.site)} />
     <meta name="theme-color" content="#1f5f3f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" hreflang="ko" href={new URL('/', Astro.site)} />
@@ -37,8 +38,8 @@ const desc = description ?? d.description;
         <a class="brand" href={base}>
           <Logo />
           <span class="brand-text">
-            <strong>FERMENT FORCE</strong>
-            <small>{d.brand}</small>
+            <strong>発酵のチカラ<i class="bar"></i>발효의 힘</strong>
+            <small>FERMENT FORCE</small>
           </span>
         </a>
         <nav class="nav" aria-label="menu">
@@ -50,7 +51,7 @@ const desc = description ?? d.description;
     <main><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <div class="brand"><Logo size={28} /><span>FERMENT FORCE · 발효의 힘 · 発酵のチカラ</span></div>
+        <div class="brand"><Logo size={40} white /><span>発酵のチカラ | 발효의 힘 · FERMENT FORCE</span></div>
         <p>{d.footer}</p>
         <p class="muted">© {new Date().getFullYear()} FERMENT FORCE @hakkoforce</p>
       </div>

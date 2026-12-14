@@ -29,8 +29,10 @@ h2::before { content: ''; display: block; width: 28px; height: 4px; border-radiu
 .header-inner { display: flex; align-items: center; gap: 20px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font-size: .95rem; letter-spacing: .08em; color: var(--green-900); }
-.brand-text small { font-size: .72rem; color: var(--muted); }
+.brand-text strong { font-size: .95rem; font-weight: 500; color: var(--green-700); white-space: nowrap; font-family: 'Noto Sans JP', 'Noto Sans KR', sans-serif; }
+.brand-text strong .bar { display: inline-block; width: 1px; height: .85em; background: currentColor; margin: 0 .45em; vertical-align: -.05em; opacity: .7; }
+.brand-text small { font-size: .68rem; letter-spacing: .16em; color: var(--green-700); opacity: .85; }
+.logo-mark { display: block; flex-shrink: 0; }
 .nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .nav a { padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: .9rem; white-space: nowrap; }
 .nav a:hover { background: var(--green-50); color: var(--green-700); }
@@ -154,5 +156,5 @@ a.sns:hover { border-color: var(--green-500); }
 }
 @media (max-width: 640px) {
   .cards.three, .cards.two, .video-grid, .sns-row { grid-template-columns: 1fr; }
-  .brand-text small { display: none; }
+  .brand-text strong { font-size: .85rem; }
 }
