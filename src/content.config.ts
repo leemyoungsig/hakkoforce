@@ -15,7 +15,7 @@ const posts = defineCollection({
   }),
 });
 
-// 도쿄산책(사진 중심): src/content/walks/*.md
+// 동경 Tokyo 산책(사진 중심): src/content/walks/*.md
 const walks = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/walks' }),
   schema: z.object({

@@ -11,7 +11,7 @@
 | SNS 링크, 이메일, 제품·판매처 링크, 영상 목록 | `src/data/site.ts` |
 | 소개 문구, 메뉴 이름 등 화면 글자 (한/일) | `src/i18n/index.ts` |
 | 게시물(글) 추가 | `src/content/posts/` 에 `.md` 파일 추가 (`_template.md` 참고) |
-| 도쿄산책 사진 추가 | 사진은 `public/images/walks/`, 설명은 `src/content/walks/` 에 `.md` 추가 (`_template.md` 참고) |
+| 동경 Tokyo 산책 사진 추가 | 사진은 `public/images/walks/`, 설명은 `src/content/walks/` 에 `.md` 추가 (`_template.md` 참고) |
 
 - 글의 `lang: ko` 는 한국어 화면에, `lang: ja` 는 일본어 화면에 나옵니다.
 - `draft: true` 이면 사이트에 나오지 않습니다.

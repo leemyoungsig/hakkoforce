@@ -5,13 +5,13 @@ export const t = {
     htmlLang: 'ko',
     brand: '발효의 힘',
     title: '발효의 힘 | FERMENT FORCE',
-    description: '도쿄를 걸으며 발효를 찾는 사람. 김치에서 미소까지, 발효의 힘을 한국과 일본에 전합니다.',
-    nav: { about: '소개', power: '발효의 힘', walk: '도쿄산책', videos: '영상모음', posts: '게시물', products: '제품', contact: '문의' },
+    description: '동경 Tokyo를 걸으며 발효를 찾는 사람. 김치에서 미소까지, 발효의 힘을 한국과 일본에 전합니다.',
+    nav: { about: '소개', power: '발효의 힘', walk: '동경 Tokyo 산책', videos: '영상모음', posts: '게시물', products: '제품', contact: '문의' },
     switchLang: '日本語',
     hero: {
       eyebrow: '발효의 힘 · 発酵のチカラ',
       title: '시간이 만든 맛,\n발효의 힘을 걷다',
-      lead: '식품을 공부하고 김치를 담그는 사람이 도쿄의 시장과 골목을 걸으며 발효를 찾습니다. 한국과 일본, 두 나라의 발효 이야기를 전합니다.',
+      lead: '식품을 공부하고 김치를 담그는 사람이 동경 Tokyo의 시장과 골목을 걸으며 발효를 찾습니다. 한국과 일본, 두 나라의 발효 이야기를 전합니다.',
       cta: '영상 보러 가기',
       cta2: '협업 문의',
     },
@@ -25,7 +25,7 @@ export const t = {
       facts: [
         ['전공', '식품'],
         ['하는 일', '김치 수입·제조·판매'],
-        ['활동', '도쿄 · 한국'],
+        ['활동', '동경 Tokyo · 한국'],
       ],
     },
     power: {
@@ -38,7 +38,7 @@ export const t = {
       ],
     },
     walk: {
-      title: '도쿄산책',
+      title: '동경 Tokyo 산책',
       lead: '시장과 골목에서 만난 발효의 장면을 사진으로 남깁니다.',
       empty: '첫 산책 사진을 준비하고 있어요.',
       placeholder: ['츠키지 장외시장', '아메요코', '스가모 지조도리', '닛포리 골목'],
