@@ -37,7 +37,7 @@ const mail = site.contactEmail ? `mailto:${site.contactEmail}` : '';
   <div class="wrap two-col">
     <div>
       <h2>{d.about.title}</h2>
-      {d.about.body.map((p) => <p>{p}</p>)}
+      {d.about.body.map((p) => <p>{p.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>)}
     </div>
     <dl class="facts">
       {d.about.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
