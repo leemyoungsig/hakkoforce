@@ -7,7 +7,7 @@ export const site = {
   handle: '@hakkoforce',
   contactEmail: '', // 예: 'hello@example.com'
   sns: {
-    youtube: '',   // 예: 'https://www.youtube.com/@hakkoforce'
+    youtube: 'https://www.youtube.com/channel/UCS733nS6viNNiPpGVeeZbaQ',
     tiktok: '',    // 예: 'https://www.tiktok.com/@hakkoforce'
     instagram: '', // 예: 'https://www.instagram.com/hakkoforce'
   },
