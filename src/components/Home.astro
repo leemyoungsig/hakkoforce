@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import { t, postUrl, type Lang } from '../i18n';
+import { site, videos, products } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t[lang];
+
+const byDate = (a: { data: { date: Date } }, b: { data: { date: Date } }) => +b.data.date - +a.data.date;
+const posts = (await getCollection('posts', (e) => !e.data.draft && e.data.lang === lang)).sort(byDate).slice(0, 6);
+const walks = (await getCollection('walks', (e) => !e.data.draft && e.data.lang === lang)).sort(byDate).slice(0, 8);
+const fmt = (date: Date) => date.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const snsList = [
+  { key: 'youtube', label: 'YouTube', url: site.sns.youtube },
+  { key: 'tiktok', label: 'TikTok', url: site.sns.tiktok },
+  { key: 'instagram', label: 'Instagram', url: site.sns.instagram },
+];
+const mail = site.contactEmail ? `mailto:${site.contactEmail}` : '';
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">{d.hero.eyebrow}</p>
+    <h1>{d.hero.title.split('\n').map((line) => <span>{line}</span>)}</h1>
+    <p class="lead">{d.hero.lead}</p>
+    <div class="actions">
+      <a class="btn" href="#videos">{d.hero.cta}</a>
+      <a class="btn btn-ghost" href="#contact">{d.hero.cta2}</a>
+    </div>
+    <p class="handle">{site.handle}</p>
+  </div>
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap two-col">
+    <div>
+      <h2>{d.about.title}</h2>
+      {d.about.body.map((p) => <p>{p}</p>)}
+    </div>
+    <dl class="facts">
+      {d.about.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<section id="power" class="section tint">
+  <div class="wrap">
+    <h2>{d.power.title}</h2>
+    <p class="section-lead">{d.power.lead}</p>
+    <div class="cards three">
+      {d.power.items.map(([h, p], i) => (
+        <article class="card">
+          <span class="num">0{i + 1}</span>
+          <h3>{h}</h3>
+          <p>{p}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="walk" class="section">
+  <div class="wrap">
+    <h2>{d.walk.title}</h2>
+    <p class="section-lead">{d.walk.lead}</p>
+    <div class="photo-grid">
+      {walks.length > 0
+        ? walks.map((w) => (
+            <figure class="photo">
+              {w.data.photo ? <img src={w.data.photo} alt={w.data.title} loading="lazy" /> : <div class="ph" />}
+              <figcaption>
+                <strong>{w.data.title}</strong>
+                <span>{[w.data.place, fmt(w.data.date)].filter(Boolean).join(' · ')}</span>
+                {w.data.caption && <span class="cap">{w.data.caption}</span>}
+              </figcaption>
+            </figure>
+          ))
+        : d.walk.placeholder.map((place) => (
+            <figure class="photo">
+              <div class="ph" />
+              <figcaption><strong>{place}</strong><span>{d.walk.empty}</span></figcaption>
+            </figure>
+          ))}
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="section tint">
+  <div class="wrap">
+    <h2>{d.videos.title}</h2>
+    <p class="section-lead">{d.videos.lead}</p>
+    <div class="sns-row">
+      {snsList.map((s) =>
+        s.url
+          ? <a class={`sns sns-${s.key}`} href={s.url} target="_blank" rel="noopener">{s.label}<small>{site.handle}</small></a>
+          : <span class={`sns sns-${s.key} is-soon`}>{s.label}<small>{d.videos.soon}</small></span>
+      )}
+    </div>
+    {videos.length > 0 ? (
+      <div class="video-grid">
+        {videos.map((v) => (
+          <article class="video">
+            {v.youtubeId
+              ? <div class="embed"><iframe src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`} title={v.title[lang]} loading="lazy" allowfullscreen></iframe></div>
+              : <a class="embed link" href={v.url} target="_blank" rel="noopener">{v.platform}</a>}
+            <p>{v.title[lang]}</p>
+          </article>
+        ))}
+      </div>
+    ) : <p class="empty">{d.videos.empty}</p>}
+  </div>
+</section>
+
+<section id="posts" class="section">
+  <div class="wrap">
+    <h2>{d.posts.title}</h2>
+    <p class="section-lead">{d.posts.lead}</p>
+    {posts.length > 0 ? (
+      <div class="cards three">
+        {posts.map((p) => (
+          <a class="card post-card" href={postUrl(lang, p.id)}>
+            {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" />}
+            <time>{fmt(p.data.date)}</time>
+            <h3>{p.data.title}</h3>
+            {p.data.summary && <p>{p.data.summary}</p>}
+            <span class="more">{d.posts.more} →</span>
+          </a>
+        ))}
+      </div>
+    ) : <p class="empty">{d.posts.empty}</p>}
+  </div>
+</section>
+
+<section id="products" class="section tint">
+  <div class="wrap">
+    <h2>{d.products.title}</h2>
+    <p class="section-lead">{d.products.lead}</p>
+    <div class="cards two">
+      {products.map((p) => (
+        <article class="card product">
+          {p.image ? <img src={p.image} alt={p.name[lang]} loading="lazy" /> : <div class="ph small" />}
+          <h3>{p.name[lang]}</h3>
+          <p>{p.desc[lang]}</p>
+          <div class="links">
+            {p.links.length > 0
+              ? p.links.map((l) => <a class="btn small" href={l.url} target="_blank" rel="noopener">{l.label}</a>)
+              : <span class="tag">{d.products.soon}</span>}
+            <a class="btn btn-ghost small" href="#contact">{d.products.ask}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap two-col">
+    <div>
+      <h2>{d.contact.title}</h2>
+      <p>{d.contact.lead}</p>
+      <ul class="kinds">{d.contact.kinds.map((k) => <li>{k}</li>)}</ul>
+    </div>
+    <div class="contact-box">
+      <div>
+        <span class="label">{d.contact.email}</span>
+        {mail ? <a href={mail}>{site.contactEmail}</a> : <span class="muted">{d.contact.soon}</span>}
+      </div>
+      <div>
+        <span class="label">{d.contact.dm}</span>
+        <span>Instagram · TikTok {site.handle}</span>
+      </div>
+    </div>
+  </div>
+</section>

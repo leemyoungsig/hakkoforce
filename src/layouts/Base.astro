@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { t, home, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title?: string; description?: string; altPath?: string }
+const { lang, title, description, altPath } = Astro.props;
+const d = t[lang];
+const other: Lang = lang === 'ko' ? 'ja' : 'ko';
+const switchHref = altPath ?? home(other);
+const base = home(lang);
+const navKeys = ['about', 'power', 'walk', 'videos', 'posts', 'products', 'contact'] as const;
+const pageTitle = title ? `${title} | ${d.brand}` : d.title;
+const desc = description ?? d.description;
+---
+<!doctype html>
+<html lang={d.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1f5f3f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="ko" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="ja" href={new URL('/ja/', Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class={`lang-${lang}`}>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={base}>
+          <Logo />
+          <span class="brand-text">
+            <strong>FERMENT FORCE</strong>
+            <small>{d.brand}</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="menu">
+          {navKeys.map((k) => <a href={`${base}#${k}`}>{d.nav[k]}</a>)}
+        </nav>
+        <a class="lang-switch" href={switchHref} hreflang={other}>{d.switchLang}</a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="brand"><Logo size={28} /><span>FERMENT FORCE · 발효의 힘 · 発酵のチカラ</span></div>
+        <p>{d.footer}</p>
+        <p class="muted">© {new Date().getFullYear()} FERMENT FORCE @hakkoforce</p>
+      </div>
+    </footer>
+  </body>
+</html>

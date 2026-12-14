@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, home, type Lang } from '../i18n';
+
+interface Props { lang: Lang; post: CollectionEntry<'posts'> }
+const { lang, post } = Astro.props;
+const { Content } = await render(post);
+const d = t[lang];
+const date = post.data.date.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base lang={lang} title={post.data.title} description={post.data.summary}>
+  <article class="section">
+    <div class="wrap prose">
+      <a class="back" href={`${home(lang)}#posts`}>{d.posts.back}</a>
+      <time>{date}</time>
+      <h1>{post.data.title}</h1>
+      {post.data.cover && <img class="cover" src={post.data.cover} alt="" />}
+      <Content />
+    </div>
+  </article>
+</Base>

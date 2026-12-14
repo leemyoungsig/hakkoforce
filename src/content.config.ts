@@ -1,0 +1,32 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// 게시물(글쓰기): src/content/posts/*.md
+const posts = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    lang: z.enum(['ko', 'ja']).default('ko'),
+    summary: z.string().optional(),
+    cover: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// 도쿄산책(사진 중심): src/content/walks/*.md
+const walks = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/walks' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    lang: z.enum(['ko', 'ja']).default('ko'),
+    place: z.string().optional(),
+    photo: z.string().optional(),
+    caption: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, walks };
