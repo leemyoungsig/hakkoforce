@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, home, productUrl, type Lang } from '../i18n';
+import type { Product } from '../data/site';
+
+interface Props { lang: Lang; product: Product }
+const { lang, product: p } = Astro.props;
+const d = t[lang];
+const x = p.detail![lang];
+const altPath = productUrl(lang === 'ko' ? 'ja' : 'ko', p.slug!);
+---
+<Base lang={lang} title={p.name[lang]} description={p.desc[lang]} altPath={altPath}>
+  <article class="section">
+    <div class="wrap">
+      <a class="back" href={`${home(lang)}#products`}>{d.products.back}</a>
+      <div class="pd-top">
+        {p.image && <img src={p.image} alt={p.name[lang]} />}
+        <div>
+          <p class="pd-eyebrow">{x.eyebrow}</p>
+          <h1>{x.title.split('\n').map((line) => <span>{line}</span>)}</h1>
+          <p>{x.lead}</p>
+          <p class="pd-name">{p.name[lang]}</p>
+        </div>
+      </div>
+      <div class="pd-options">
+        {x.options.map((o) => (
+          <section class="card">
+            <h2>{o.name}</h2>
+            <p>{o.note}</p>
+            <div class="pd-scale"><span>{o.from}</span><i aria-hidden="true"><b style={`left:${o.at}%`}></b></i><span>{o.to}</span></div>
+          </section>
+        ))}
+      </div>
+      <section class="pd-pack">
+        <h2>{x.pack.title}</h2>
+        <p>{x.pack.before} → <strong>{x.pack.after}</strong></p>
+      </section>
+      <div class="two-col pd-bottom">
+        <dl class="facts">
+          {x.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <div>
+          <h2>{x.contact.title}</h2>
+          <p>{x.contact.lead}</p>
+          <div class="contact-box">
+            {x.contact.rows.map((r) => (
+              <div>
+                <span class="label">{r.label}</span>
+                {r.url ? <a href={r.url}>{r.text}</a> : <span>{r.text}</span>}
+              </div>
+            ))}
+          </div>
+          <div class="links">
+            {p.links.map((l) => <a class="btn small" href={l.url} target="_blank" rel="noopener">{typeof l.label === 'string' ? l.label : l.label[lang]}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

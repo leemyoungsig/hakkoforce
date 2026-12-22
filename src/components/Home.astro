@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { t, postUrl, type Lang } from '../i18n';
+import { t, postUrl, productUrl, type Lang } from '../i18n';
 import { site, videos, products } from '../data/site';
 
 interface Props { lang: Lang }
@@ -142,12 +142,13 @@ const mail = site.contactEmail ? `mailto:${site.contactEmail}` : '';
     <div class="cards two">
       {products.map((p) => (
         <article class="card product">
-          {p.image ? <img src={p.image} alt={p.name[lang]} loading="lazy" /> : <div class="ph small" />}
+          {p.image ? <img class={`fit-${p.imageFit ?? 'cover'}`} src={p.image} alt={p.name[lang]} loading="lazy" /> : <div class="ph small" />}
           <h3>{p.name[lang]}</h3>
           <p>{p.desc[lang]}</p>
           <div class="links">
+            {p.slug && p.detail && <a class="btn small" href={productUrl(lang, p.slug)}>{d.products.more}</a>}
             {p.links.length > 0
-              ? p.links.map((l) => <a class="btn small" href={l.url} target="_blank" rel="noopener">{l.label}</a>)
+              ? p.links.map((l) => <a class={`btn small ${p.detail ? 'btn-ghost' : ''}`} href={l.url} target="_blank" rel="noopener">{typeof l.label === 'string' ? l.label : l.label[lang]}</a>)
               : <span class="tag">{d.products.soon}</span>}
             <a class="btn btn-ghost small" href="#contact">{d.products.ask}</a>
           </div>
