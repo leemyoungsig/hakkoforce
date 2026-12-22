@@ -169,6 +169,12 @@ const mail = site.contactEmail ? `mailto:${site.contactEmail}` : '';
         <span class="label">{d.contact.email}</span>
         {mail ? <a href={mail}>{site.contactEmail}</a> : <span class="muted">{d.contact.soon}</span>}
       </div>
+      {site.contactPhone && (
+        <div>
+          <span class="label">{d.contact.phone}</span>
+          <a href={`tel:${site.contactPhone.replace(/-/g, '')}`}>{site.contactPhone}</a>
+        </div>
+      )}
       <div>
         <span class="label">{d.contact.dm}</span>
         <span>Instagram · TikTok {site.handle}</span>

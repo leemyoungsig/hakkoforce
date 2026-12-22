@@ -5,7 +5,8 @@
 
 export const site = {
   handle: '@hakkoforce',
-  contactEmail: '', // 예: 'hello@example.com'
+  contactEmail: 'jeonju2009@gmail.com',
+  contactPhone: '+81-90-5155-8281', // 일본 휴대전화. 비우면('') 화면에서 숨겨집니다.
   sns: {
     youtube: 'https://www.youtube.com/channel/UCS733nS6viNNiPpGVeeZbaQ',
     tiktok: '',    // 예: 'https://www.tiktok.com/@hakkoforce'
