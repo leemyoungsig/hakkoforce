@@ -1,0 +1,10 @@
+---
+import ProductPage from '../../components/ProductPage.astro';
+import { products } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.filter((p) => p.slug && p.detail).map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+---
+<ProductPage lang="ko" product={product} />

@@ -61,6 +61,8 @@ export const t = {
       lead: '사이트에서는 결제하지 않습니다. 판매처 링크로 구매하시거나, 문의해 주시면 안내해 드립니다.',
       soon: '판매처 연결 준비 중',
       ask: '구매 문의',
+      more: '자세히 보기',
+      back: '← 제품 목록',
     },
     contact: {
       title: '문의',
@@ -133,6 +135,8 @@ export const t = {
       lead: 'サイト上での決済はありません。販売先リンクからご購入いただくか、お問い合わせください。',
       soon: '販売先リンク準備中',
       ask: '購入のご相談',
+      more: '詳しく見る',
+      back: '← 商品一覧',
     },
     contact: {
       title: 'お問い合わせ',
@@ -149,3 +153,4 @@ export const t = {
 
 export const home = (lang: Lang) => (lang === 'ko' ? '/' : '/ja/');
 export const postUrl = (lang: Lang, id: string) => (lang === 'ko' ? `/posts/${id}/` : `/ja/posts/${id}/`);
+export const productUrl = (lang: Lang, slug: string) => `${home(lang)}products/${slug}/`;
